@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pratyusha Dutta — Power BI Developer specializing in Power BI, Azure Data Factory, Microsoft Fabric, SQL and business analytics.">
+  <meta name="theme-color" content="#172554">
+  <title>Pratyusha Dutta | Power BI Developer</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #2563eb;
+      --ink: #172033;
+      --muted: #64748b;
+      --paper: #f6f8fc;
+      --line: #e2e8f0;
+      --white: #ffffff;
+      --accent: #dbeafe;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      background: linear-gradient(130deg, #172554 0%, #1e40af 68%, #2563eb 100%);
+      color: var(--white);
+      padding: 22px 0 82px;
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 750; letter-spacing: .3px; font-size: 1.05rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .nav-links a { color: #dbeafe; text-decoration: none; font-size: .92rem; }
+    .nav-links a:hover { color: white; }
+    .hero { padding-top: 76px; max-width: 780px; }
+    .eyebrow { color: #bfdbfe; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; margin: 12px 0 16px; letter-spacing: -2px; }
+    .hero h2 { font-size: clamp(1.1rem, 2.5vw, 1.55rem); font-weight: 500; color: #dbeafe; margin: 0 0 18px; }
+    .hero p { max-width: 690px; color: #e0eaff; font-size: 1.05rem; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 9px; font-weight: 700; text-decoration: none; transition: transform .15s, background .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: white; color: var(--navy); }
+    .btn-outline { border: 1px solid #bfdbfe; color: white; }
+    main { padding: 54px 0 70px; }
+    section { margin-bottom: 54px; scroll-margin-top: 24px; }
+    .section-heading { margin-bottom: 20px; }
+    .section-heading h2 { color: var(--navy); font-size: 1.65rem; margin: 0 0 5px; letter-spacing: -.5px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 25px; box-shadow: 0 8px 24px rgba(15, 23, 42, .035); }
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+    .quick-facts { display: grid; gap: 12px; }
+    .fact { padding: 15px 17px; background: #eff6ff; border-radius: 12px; }
+    .fact strong { display: block; color: var(--navy); font-size: 1.25rem; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; padding: 8px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+    .experience { display: grid; gap: 16px; }
+    .job-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .job h3 { margin: 0; color: var(--navy); font-size: 1.12rem; }
+    .company { color: var(--blue); font-weight: 700; }
+    .date { color: var(--muted); font-size: .9rem; }
+    ul { padding-left: 20px; margin: 10px 0 0; }
+    li { margin: 6px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .small-card h3 { color: var(--navy); margin: 0 0 8px; }
+    .small-card p { margin: 4px 0; color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .contact-item { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+    .contact-item span { display: block; color: var(--muted); font-size: .8rem; margin-bottom: 4px; }
+    .contact-item a { color: var(--navy); font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; padding: 22px 0; font-size: .9rem; }
+    @media (max-width: 720px) {
+      .nav-links { gap: 12px; }
+      .hero { padding-top: 55px; }
+      .about-grid, .two-col, .contact-grid { grid-template-columns: 1fr; }
+      header { padding-bottom: 64px; }
+      main { padding-top: 38px; }
+      .card { padding: 20px; }
+    }
+    @media (max-width: 430px) {
+      .container { width: min(100% - 28px, 1080px); }
+      nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <div class="brand">PRATYUSHA DUTTA</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="eyebrow">Kolkata, India · Open to opportunities</div>
+        <h1>Pratyusha Dutta</h1>
+        <h2>Power BI Developer | Azure Data Factory | Microsoft Fabric</h2>
+        <p>
+          Microsoft-certified Power BI Developer with 6+ years of relevant experience
+          delivering enterprise dashboards, semantic models and analytics solutions.
+          Focused on turning business data into reliable reporting and actionable KPIs.
+        </p>
+        <div class="actions">
+          <a class="btn btn-light" href="Pratyusha_Dutta_2026.pdf" target="_blank" rel="noopener">View Resume (PDF)</a>
+          <a class="btn btn-outline" href="mailto:pratyushadutta7557@gmail.com">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <div class="section-heading">
+        <h2>About Me</h2>
+        <p>Power BI, data visualization and analytics solutions.</p>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <p>
+            I work across the analytics lifecycle—from understanding stakeholder
+            requirements and preparing data to building semantic models, developing
+            DAX measures and delivering reports through Power BI Service.
+          </p>
+          <p>
+            My experience includes SQL Server, Power Query, Azure Data Factory and
+            Microsoft Fabric, with an emphasis on performance tuning, data accuracy,
+            row-level security and business-focused reporting.
+          </p>
+        </div>
+        <div class="quick-facts">
+          <div class="fact"><strong>6+ Years</strong><span>Relevant Power BI experience</span></div>
+          <div class="fact"><strong>20+ Dashboards</strong><span>Developed at Wipro</span></div>
+          <div class="fact"><strong>50% Faster</strong><span>Report load-time improvement achieved</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-heading">
+        <h2>Technical Skills</h2>
+        <p>Tools and technologies used across reporting and analytics.</p>
+      </div>
+      <div class="card">
+        <div class="skills">
+          <span class="skill">Power BI Desktop</span>
+          <span class="skill">Power BI Service</span>
+          <span class="skill">DAX</span>
+          <span class="skill">Power Query (M)</span>
+          <span class="skill">Semantic Models</span>
+          <span class="skill">Paginated Reports</span>
+          <span class="skill">RLS</span>
+          <span class="skill">Azure Data Factory</span>
+          <span class="skill">Microsoft Fabric</span>
+          <span class="skill">Dataflow Gen2</span>
+          <span class="skill">ETL / ELT</span>
+          <span class="skill">SQL Server</span>
+          <span class="skill">T-SQL</span>
+          <span class="skill">Stored Procedures</span>
+          <span class="skill">CTEs & Window Functions</span>
+          <span class="skill">Star Schema</span>
+          <span class="skill">Medallion Architecture</span>
+          <span class="skill">DAX Optimization</span>
+          <span class="skill">Query Folding</span>
+          <span class="skill">Git & CI/CD</span>
+          <span class="skill">PySpark</span>
+          <span class="skill">Azure Databricks</span>
+          <span class="skill">dbt Core</span>
+          <span class="skill">Apache Airflow</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-heading">
+        <h2>Professional Experience</h2>
+        <p>Career experience in analytics, reporting and customer operations.</p>
+      </div>
+      <div class="experience">
+        <article class="card job">
+          <div class="job-top">
+            <div><h3>Consultant – Data Visualization</h3><div class="company">QBA Worldwide</div></div>
+            <div class="date">Apr 2024 – Dec 2025</div>
+          </div>
+          <ul>
+            <li>Delivered enterprise Power BI dashboards for Sales, Finance, HR and Operations, translating stakeholder requirements into validated KPIs.</li>
+            <li>Built SQL Server-backed semantic models using star schemas, DAX and Power Query for datasets containing 5M+ records.</li>
+            <li>Improved report load times by up to 50% through DAX optimization and report performance tuning.</li>
+            <li>Built and maintained Azure Data Factory pipelines for data integration and ETL/ELT; contributed to analytics solutions using Microsoft Fabric.</li>
+            <li>Implemented RLS and supported Power BI Service deployments and controlled updates using Git and CI/CD workflows.</li>
+          </ul>
+        </article>
+
+        <article class="card job">
+          <div class="job-top">
+            <div><h3>Senior Officer – Analyst</h3><div class="company">Wipro Limited</div></div>
+            <div class="date">Apr 2019 – Mar 2024</div>
+          </div>
+          <ul>
+            <li>Developed and maintained 20+ Power BI dashboards supporting operational and management reporting.</li>
+            <li>Automated recurring reporting processes, reducing manual effort by approximately 60%.</li>
+            <li>Designed dimensional models and created DAX measures for KPI reporting and time-based analysis.</li>
+            <li>Used SQL Server to prepare, query and validate data for reporting and analysis.</li>
+          </ul>
+        </article>
+
+        <article class="card job">
+          <div class="job-top">
+            <div><h3>Customer Service Representative</h3><div class="company">Concentrix</div></div>
+            <div class="date">Nov 2017 – Apr 2019</div>
+          </div>
+        </article>
+
+        <article class="card job">
+          <div class="job-top">
+            <div><h3>Career Break & Professional Development</h3><div class="company">Planned Maternity & Childcare Career Break</div></div>
+            <div class="date">Jan 2026 – Present</div>
+          </div>
+          <ul>
+            <li>Continued professional development through structured learning, hands-on exercises and project work.</li>
+            <li>Kept technical skills current through practice with Power BI, Power BI Service, SQL Server, ADF, Microsoft Fabric, Git and CI/CD.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="section-heading">
+        <h2>Certifications & Education</h2>
+      </div>
+      <div class="two-col">
+        <div class="card small-card">
+          <h3>Microsoft Certifications</h3>
+          <p>Microsoft Certified: Power BI Data Analyst Associate (PL-300)</p>
+          <p>Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)</p>
+        </div>
+        <div class="card small-card">
+          <h3>Education</h3>
+          <p><strong>Bachelor of Arts – English Literature</strong></p>
+          <p>West Bengal State University</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-heading">
+        <h2>Let’s Connect</h2>
+        <p>For Power BI Developer, analytics and reporting opportunities.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item"><span>Email</span><a href="mailto:pratyushadutta7557@gmail.com">pratyushadutta7557@gmail.com</a></div>
+        <div class="contact-item"><span>Phone</span><a href="tel:+917003135225">+91 7003135225</a></div>
+        <div class="contact-item"><span>LinkedIn</span><a href="https://www.linkedin.com/in/pratyusha-dutta-193148237" target="_blank" rel="noopener">View LinkedIn Profile</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Pratyusha Dutta · Power BI Developer</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
