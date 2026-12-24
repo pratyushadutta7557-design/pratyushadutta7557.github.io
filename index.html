@@ -82,6 +82,24 @@
     @media(max-width:720px) { .hero { padding-top:36px; grid-template-columns:1fr; gap:28px; } .photo-frame { grid-row:1; justify-self:start; max-width:146px; aspect-ratio:1; } .photo-placeholder svg { width:42px; height:42px; } .about-grid,.skill-grid,.contact-grid { grid-template-columns:1fr; } .project-grid,.cert-grid { grid-template-columns:1fr; } header { padding-bottom:42px; } main { padding-top:34px; } .card { padding:20px; } section { margin-bottom:36px; } }
     @media(max-width:430px) { .container { width:calc(100% - 28px); } .nav-links { gap:5px 13px; } .nav-links a { font-size:.85rem; } .fact { padding:12px; } .fact strong { font-size:1.25rem; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } .btn:hover { transform:none; } }
+  
+    .project-feature {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;align-items:center;}
+    .project-preview {display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;line-height:0;background:#f1f5f9;}
+    .project-preview img {width:100%;height:auto;display:block;}
+    .project-preview:hover {outline:2px solid #bfdbfe;outline-offset:3px;}
+    .project-type {font-size:.8rem;font-weight:700;color:#1e40af;text-transform:uppercase;letter-spacing:.8px;margin:0 0 6px;}
+    .project-feature h3 {font-size:1.45rem;line-height:1.25;margin:0 0 10px;color:var(--navy);}
+    .project-feature p {margin:0 0 14px;}
+    .project-stats {display:flex;gap:10px 20px;flex-wrap:wrap;margin:15px 0;}
+    .project-stats div {display:flex;flex-direction:column;line-height:1.3;}
+    .project-stats strong {font-size:1.35rem;color:var(--navy);}
+    .project-stats span {font-size:.78rem;color:var(--muted);}
+    .btn-blue {background:var(--blue);color:white;border:1px solid var(--blue);}
+    .btn-border {border:1px solid #cbd5e1;color:var(--navy);background:#fff;}
+    .project-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:19px;}
+    .project-actions .btn {font-size:.9rem;}
+    @media(max-width:800px){.project-feature{grid-template-columns:1fr;gap:18px;}}
+
   </style>
 </head>
 <body>
@@ -101,6 +119,7 @@
           <p>Microsoft-certified Power BI and Microsoft Fabric Developer with <strong>6+ years of experience</strong> in Business Intelligence, Data Analytics and Enterprise Reporting, and 8+ years of overall professional experience.</p>
           <div class="actions">
             <a class="btn btn-light" href="Pratyusha_Dutta_2026.pdf" target="_blank" rel="noopener">View Resume (PDF)</a>
+            <a class="btn btn-outline" href="#projects">Explore Projects</a>
             <a class="btn btn-outline" href="mailto:pratyushadutta7557@gmail.com">Contact Me</a>
           </div>
         </div>
@@ -197,20 +216,27 @@
       </article>
     </section>
     <section id="projects">
-      <div class="section-heading"><h2>Projects</h2><p>Portfolio case studies and project demonstrations will be added here.</p></div>
-      <!-- PROJECTS: Replace placeholder cards below with real project articles when ready. Copy this example:
-      <article class="card project-card">
-        <img src="project-1.jpg" alt="Project dashboard screenshot" loading="lazy">
-        <h3>Project title</h3><p>Business objective, technical approach and results.</p>
-        <div class="skills"><span class="skill">Technology</span></div>
-        <p><a href="YOUR_PROJECT_URL" target="_blank" rel="noopener">View project</a></p>
+      <div class="section-heading"><h2>Projects</h2><p>Explore my Power BI portfolio case studies and report development work.</p></div>
+      <article class="card project-feature">
+        <a class="project-preview" href="projects/healthcare-360.html" aria-label="View Healthcare 360 case study">
+          <img src="assets/projects/healthcare-360/01_Executive.webp" alt="Healthcare 360 executive overview dashboard preview" width="1471" height="788" loading="lazy">
+        </a>
+        <div>
+          <div class="project-type">Healthcare analytics · Portfolio project</div>
+          <h3>Healthcare 360 — Hospital Performance Analytics</h3>
+          <p>Multi-hospital Power BI report unifying financial, clinical and operational KPIs into a single analytical experience, with regional comparisons and performance against targets.</p>
+          <div class="project-stats" aria-label="Project scope">
+            <div><strong>10</strong><span>Report pages</span></div>
+            <div><strong>12</strong><span>Fact &amp; dimension tables</span></div>
+            <div><strong>596</strong><span>DAX measures</span></div>
+          </div>
+          <div class="skills"><span class="skill">Power BI</span><span class="skill">DAX</span><span class="skill">Power Query</span><span class="skill">Star Schema</span><span class="skill">RLS</span></div>
+          <div class="project-actions">
+            <a class="btn btn-blue" href="projects/healthcare-360.html">View case study &amp; screenshots</a>
+            <a class="btn btn-border" href="https://github.com/pratyushadutta7557-design/Retail-Project-Power-Bi-" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </div>
       </article>
-      -->
-      <div class="project-grid">
-        <div class="project-placeholder"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="4"/><path d="M11 26v-7m9 7V13m9 13v-10" stroke-linecap="round"/></svg><strong>Project 01</strong><p>Coming soon</p></div>
-        <div class="project-placeholder"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="4"/><path d="M11 26v-7m9 7V13m9 13v-10" stroke-linecap="round"/></svg><strong>Project 02</strong><p>Coming soon</p></div>
-        <div class="project-placeholder"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="4"/><path d="M11 26v-7m9 7V13m9 13v-10" stroke-linecap="round"/></svg><strong>Project 03</strong><p>Coming soon</p></div>
-      </div>
     </section>
     <section id="certifications">
       <div class="section-heading"><h2>Certifications</h2><p>Microsoft professional certifications.</p></div>
