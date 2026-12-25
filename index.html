@@ -175,8 +175,8 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.9rem,4.8vw,4.65
 .hero-actions{margin-top:16px}
 .hero-action{gap:6px;padding:5px 14px 5px 6px}
 .action-icon{border-radius:50%}
-.photo-frame{grid-column:2;grid-row:1;place-self:center;aspect-ratio:1;width:min(100%,277px);border-radius:50%;background:#eac5ac;border:5px solid #fff2e6;box-shadow:0 15px 40px #a85f3f28}
-.profile-photo{border-radius:50%;object-position:50% 26%}
+.photo-frame{grid-column:2;grid-row:1;place-self:center;width:min(100%,230px);border-radius:13px;overflow:hidden;background:#eac5ac;border:2px solid #fff2e6;box-shadow:0 8px 24px #a85f3f28}
+.profile-photo{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;border-radius:11px}
 .section-heading h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.04em;font-size:clamp(1.45rem,2.1vw,1.86rem)}
 .project-card{box-shadow:0 6px 17px #875d3410}
 .project-preview{padding:10px}
@@ -197,11 +197,12 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.9rem,4.8vw,4.65
  .skill-group:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
  .skill-group:nth-last-child(-n+2){border-bottom:0}
 }
-@media(max-width:850px){.hero{padding:22px 24px;gap:16px;min-height:auto}h1{font-size:clamp(2.4rem,5.4vw,3.8rem)}.photo-frame{width:min(100%,217px)}}
+@media(max-width:850px){.hero{padding:22px 24px;gap:16px;min-height:auto}h1{font-size:clamp(2.4rem,5.4vw,3.8rem)}.photo-frame{width:min(100%,186px)}}
 @media(max-width:680px){
  .hero{grid-template-columns:minmax(0,1fr) 100px;padding:17px 12px;gap:10px;border-radius:18px}
  .hero-copy{display:contents}
- .photo-frame{grid-column:2;grid-row:1/4;width:100px;border-width:2px;align-self:start}
+ .photo-frame{grid-column:2;grid-row:1/4;width:100px;border-width:1px;border-radius:9px;align-self:start}
+ .profile-photo{border-radius:8px}
  .eyebrow{grid-column:1;grid-row:1;font-size:.67rem;gap:5px;margin:0}
  h1{grid-column:1;grid-row:2;font-size:clamp(1.75rem,7vw,2.55rem);margin:0}
  .hero h2{grid-column:1;grid-row:3;font-size:.94rem;margin:0}
