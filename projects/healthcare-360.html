@@ -172,6 +172,19 @@
     @media(max-width:1050px){.container{width:calc(100% - 40px);}.report-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
     @media(max-width:720px){.container{width:calc(100% - 28px);}.case-intro{padding-top:16px;}.case-header{padding-bottom:20px;}.case-summary,.model-grid,.report-grid,.social-case .report-grid{grid-template-columns:1fr;}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.metric{padding:12px;}.metric strong{font-size:1.25rem;}}
 
+
+    :root { --navy:#152e4c; --blue:#195daa; --ink:#18273d; --muted:#53657b; --paper:#f4f7fb; --line:#dce4ee; }
+    .container { width:min(1760px,calc(100% - 72px)); }
+    .case-header { background:linear-gradient(113deg,#122a48,#1a4167);padding:15px 0 23px; }
+    .case-main { padding-top:19px; }
+    .card,.report-card,.metric { border-radius:12px;box-shadow:0 3px 16px rgba(21,46,76,.045); }
+    .case-intro h1 { font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-.75px; }
+    .report-card { border-color:var(--line); }
+    .section-heading h2 { letter-spacing:-.3px; }
+    .case-main section { margin-bottom:21px; }
+    @media(max-width:1450px){.container{width:calc(100% - 48px)}}
+    @media(max-width:720px){.container{width:calc(100% - 28px)}.case-header{padding-bottom:18px}.case-intro{padding-top:15px}}
+
 </style>
 </head>
 <body>
@@ -190,20 +203,9 @@
     </div>
   </header>
   <main class="container case-main">
-    <section aria-label="Project scope">
-      <div class="metric-grid">
-        <div class="metric"><strong>10</strong><span>Power BI report pages</span></div>
-        <div class="metric"><strong>6 + 6</strong><span>Fact and dimension tables</span></div>
-        <div class="metric"><strong>596</strong><span>DAX measures</span></div>
-        <div class="metric"><strong>2023–25</strong><span>Years shown in report filters</span></div>
-      </div>
-    </section>
+    
     <section id="overview">
-      <div class="section-heading"><h2>Project overview</h2></div>
-      <div class="case-summary">
-        <article class="card"><h3>Business objective</h3><p>Provide hospital leadership with a consolidated view of revenue, profitability, patient activity, capacity, quality, workforce and procurement. Compare actual performance with targets and identify regional or operational gaps.</p></article>
-        <article class="card"><h3>Analytical approach</h3><p>Use daily-grain aggregated facts, shared dimensions, time-intelligence measures, budget variances and target-based performance indicators in a consistent report with year and region filters.</p></article>
-      </div>
+      <div class="section-heading"><h2>Business insight &amp; decisions</h2><p>Illustrative findings from synthetic portfolio data.</p></div><div class="case-summary"><article class="card"><h3>Business decisions supported</h3><p>Compare financial and clinical performance with targets, review regional revenue and collection gaps, and assess bed utilization and staffing needs.</p></article><article class="card"><h3>Sample insight</h3><p>Initial claim denials stand at 7.7% versus a 5% target, while bed occupancy is 73.9% versus a 75–85% target range. The report helps leaders choose which operational gaps to review.</p></article></div>
     </section>
     <section id="report-pages">
       <div class="section-heading"><h2>Report pages</h2><p>Select any screenshot to view it at full size. These are static previews of the Power BI report.</p></div>
@@ -281,6 +283,14 @@
       </div>
     </section>
     <section id="technical">
+      <div aria-label="Project scope" style="margin-bottom:14px">
+      <div class="metric-grid">
+        <div class="metric"><strong>10</strong><span>Power BI report pages</span></div>
+        <div class="metric"><strong>6 + 6</strong><span>Fact and dimension tables</span></div>
+        <div class="metric"><strong>596</strong><span>DAX measures</span></div>
+        <div class="metric"><strong>2023–25</strong><span>Years shown in report filters</span></div>
+      </div>
+    </div>
       <div class="section-heading"><h2>Technical details</h2><p>Import-mode star schema with daily-grain aggregated facts, a calculated-measures table and a facility security mapping.</p></div>
       <div class="skills" style="margin:0 0 16px"><span class="skill">Power BI Desktop</span><span class="skill">Power Query (M)</span><span class="skill">DAX</span><span class="skill">Import Mode</span><span class="skill">Star Schema</span><span class="skill">Row-Level Security</span><span class="skill">PBIP</span><span class="skill">GitHub</span></div>
       <div class="model-grid">
