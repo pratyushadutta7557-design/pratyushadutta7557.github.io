@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Social Media Intelligence 360, a Power BI portfolio project by Pratyusha Dutta, with four report pages and cross-platform analytics.">
+  <meta name="theme-color" content="#172554">
+  <title>Social Media Intelligence 360 | Pratyusha Dutta</title>
+  <style>
+    :root { --navy:#172554; --blue:#2563eb; --ink:#172033; --muted:#52627a; --paper:#f6f8fc; --line:#e2e8f0; --white:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,"Segoe UI",Arial,sans-serif; line-height:1.65; }
+    a { color:inherit; }
+    a:focus-visible { outline:3px solid #eab308; outline-offset:4px; border-radius:4px; }
+    .container { width:min(1080px,calc(100% - 40px)); margin:0 auto; }
+    header { background:linear-gradient(130deg,#172554 0%,#1e40af 68%,#2563eb 100%); color:var(--white); padding:22px 0 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { font-weight:750; letter-spacing:.3px; font-size:1.05rem; text-decoration:none; flex-shrink:0; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:8px 18px; }
+    .nav-links a { color:#e0eaff; text-decoration:none; font-size:.92rem; padding:5px 0; }
+    .nav-links a:hover { color:white; text-decoration:underline; }
+    .hero { padding-top:64px; display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:48px; align-items:center; }
+    .eyebrow { color:#dbeafe; text-transform:uppercase; letter-spacing:1.8px; font-size:.78rem; font-weight:700; }
+    h1 { font-size:clamp(2.45rem,5.5vw,4.3rem); line-height:1.08; margin:12px 0 16px; letter-spacing:-1.8px; }
+    .hero h2 { font-size:clamp(1.1rem,2.5vw,1.45rem); font-weight:500; color:#e0eaff; margin:0 0 18px; line-height:1.45; }
+    .hero p { max-width:690px; color:#e0eaff; font-size:1.03rem; margin:0; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:9px; font-weight:700; text-decoration:none; transition:transform .15s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-light { background:white; color:var(--navy); }
+    .btn-outline { border:1px solid #bfdbfe; color:white; }
+    .photo-frame { position:relative; width:100%; max-width:240px; aspect-ratio:1 / 1.15; border:1px solid #bfdbfe; border-radius:22px; overflow:hidden; background:rgba(255,255,255,.09); margin:0; justify-self:center; }
+    .photo-placeholder { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; color:#e0eaff; text-align:center; font-size:.9rem; padding:12px; }
+    .photo-placeholder svg { width:64px; height:64px; opacity:.85; }
+    .profile-photo { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+    [hidden] { display:none !important; }
+    main { padding:48px 0 64px; }
+    section { margin-bottom:48px; scroll-margin-top:24px; }
+    section:last-child { margin-bottom:0; }
+    .section-heading { margin-bottom:18px; }
+    .section-heading h2 { color:var(--navy); font-size:1.65rem; margin:0 0 5px; letter-spacing:-.5px; }
+    .section-heading p { color:var(--muted); margin:0; }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:25px; box-shadow:0 8px 24px rgba(15,23,42,.035); min-width:0; }
+    .card p:first-child { margin-top:0; } .card p:last-child { margin-bottom:0; }
+    .about-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:18px; }
+    .quick-facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:stretch; }
+    .fact { padding:16px; background:#eff6ff; border:1px solid #dbeafe; border-radius:12px; }
+    .fact strong { display:block; color:var(--navy); font-size:1.48rem; line-height:1.25; margin-bottom:6px; }
+    .fact span { color:var(--muted); font-size:.89rem; line-height:1.45; display:block; }
+    .skill-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .skill-group h3 { color:var(--navy); font-size:1.05rem; margin:0 0 12px; }
+    .skills { display:flex; flex-wrap:wrap; gap:7px; }
+    .skill { background:#eff6ff; color:#1e40af; border:1px solid #dbeafe; padding:5px 10px; border-radius:999px; font-size:.83rem; font-weight:600; }
+    .experience { display:grid; gap:16px; }
+    .job-top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .job h3 { margin:0; color:var(--navy); font-size:1.12rem; }
+    .company { color:#1d4ed8; font-weight:700; }
+    .date { color:var(--muted); font-size:.9rem; }
+    ul { padding-left:20px; margin:10px 0 0; }
+    li { margin:6px 0; }
+    .project-grid,.cert-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .project-placeholder { border:1px dashed #9db1ca; border-radius:16px; background:#fff; min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:22px; text-align:center; color:var(--muted); }
+    .project-placeholder svg { width:38px; height:38px; color:#647ea4; margin-bottom:8px; }
+    .project-placeholder strong { color:var(--navy); font-size:1rem; } .project-placeholder p { margin:4px 0 0; font-size:.88rem; }
+    .project-card img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; }
+    .project-card h3 { color:var(--navy); margin:12px 0 6px; }
+    .project-card a { color:#1d4ed8; font-weight:700; }
+    .cert-card { display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
+    .cert-card .issuer { font-size:.83rem; color:var(--muted); }
+    .cert-card h3 { color:var(--navy); font-size:1.1rem; line-height:1.35; margin:0; }
+    .cert-code { color:#1e40af; font-size:.85rem; font-weight:750; background:#eff6ff; border-radius:6px; padding:4px 9px; }
+    .education h3 { color:var(--navy); margin:0 0 5px; }
+    .education p { color:var(--muted); }
+    .contact-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .contact-item { background:white; border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+    .contact-item span { display:block; color:var(--muted); font-size:.8rem; margin-bottom:4px; }
+    .contact-item a { color:var(--navy); font-weight:650; text-decoration:none; overflow-wrap:anywhere; }
+    .contact-item a:hover { text-decoration:underline; }
+    footer { border-top:1px solid var(--line); color:var(--muted); text-align:center; padding:22px 0; font-size:.9rem; }
+    @media(max-width:860px) { .hero { gap:28px; grid-template-columns:minmax(0,1fr) 200px; } nav { align-items:flex-start; flex-direction:column; gap:10px; } }
+    @media(max-width:720px) { .hero { padding-top:36px; grid-template-columns:1fr; gap:28px; } .photo-frame { grid-row:1; justify-self:start; max-width:146px; aspect-ratio:1; } .photo-placeholder svg { width:42px; height:42px; } .about-grid,.skill-grid,.contact-grid { grid-template-columns:1fr; } .project-grid,.cert-grid { grid-template-columns:1fr; } header { padding-bottom:42px; } main { padding-top:34px; } .card { padding:20px; } section { margin-bottom:36px; } }
+    @media(max-width:430px) { .container { width:calc(100% - 28px); } .nav-links { gap:5px 13px; } .nav-links a { font-size:.85rem; } .fact { padding:12px; } .fact strong { font-size:1.25rem; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } .btn:hover { transform:none; } }
+  
+    .project-feature {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;align-items:center;}
+    .project-preview {display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;line-height:0;background:#f1f5f9;}
+    .project-preview img {width:100%;height:auto;display:block;}
+    .project-preview:hover {outline:2px solid #bfdbfe;outline-offset:3px;}
+    .project-type {font-size:.8rem;font-weight:700;color:#1e40af;text-transform:uppercase;letter-spacing:.8px;margin:0 0 6px;}
+    .project-feature h3 {font-size:1.45rem;line-height:1.25;margin:0 0 10px;color:var(--navy);}
+    .project-feature p {margin:0 0 14px;}
+    .project-stats {display:flex;gap:10px 20px;flex-wrap:wrap;margin:15px 0;}
+    .project-stats div {display:flex;flex-direction:column;line-height:1.3;}
+    .project-stats strong {font-size:1.35rem;color:var(--navy);}
+    .project-stats span {font-size:.78rem;color:var(--muted);}
+    .btn-blue {background:var(--blue);color:white;border:1px solid var(--blue);}
+    .btn-border {border:1px solid #cbd5e1;color:var(--navy);background:#fff;}
+    .project-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:19px;}
+    .project-actions .btn {font-size:.9rem;}
+    @media(max-width:800px){.project-feature{grid-template-columns:1fr;gap:18px;}}
+
+    .case-header {padding:20px 0 42px;}
+    .case-intro {padding-top:42px;max-width:850px;}
+    .case-intro h1 {font-size:clamp(2rem,4.2vw,3.25rem);margin:11px 0 15px;}
+    .case-intro p {margin:0;color:#e0eaff;max-width:760px;}
+    .case-intro .eyebrow {text-transform:none;letter-spacing:.5px;}
+    .case-main {padding-top:28px;}
+    .case-main section {margin-bottom:38px;}
+    .metric-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+    .metric {padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;}
+    .metric strong {display:block;font-size:1.75rem;line-height:1.25;color:var(--navy);}
+    .metric span {color:var(--muted);font-size:.86rem;display:block;line-height:1.4;margin-top:7px;}
+    .case-summary {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .case-summary h3,.model-grid h3 {margin:0 0 8px;color:var(--navy);font-size:1.05rem;}
+    .case-summary p {margin:0;}
+    .report-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+    .report-card {min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.035);}
+    .report-image {display:block;position:relative;background:#e2e8f0;line-height:0;border-bottom:1px solid var(--line);}
+    .report-image img {display:block;width:100%;height:auto;aspect-ratio:1470/786;object-fit:contain;}
+    .report-image:focus-visible {outline-offset:-4px;}
+    .enlarge {position:absolute;right:10px;bottom:10px;display:grid;place-items:center;background:#172554;color:#fff;width:34px;height:34px;border-radius:8px;font-size:20px;line-height:1;box-shadow:0 2px 7px #0003;}
+    .report-copy {padding:16px 18px;}
+    .report-copy h3 {margin:0 0 6px;color:var(--navy);font-size:1.035rem;line-height:1.4;}
+    .report-copy p {margin:0;font-size:.9rem;color:var(--muted);line-height:1.55;}
+    .model-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .model-list {display:grid;gap:6px;list-style:none;padding:0;margin:10px 0 0;}
+    .model-list li {margin:0;padding:8px 10px;background:#f1f5f9;border-radius:6px;overflow-wrap:anywhere;font: .85rem/1.4 ui-monospace,Consolas,monospace;}
+    .technical-notes {margin-top:16px;}
+    .technical-notes h3 {margin:0 0 6px;color:var(--navy);}
+    .technical-notes li {margin:8px 0;}
+    .case-label {font-size:.85rem;color:var(--muted);margin:0;}
+    dialog {width:min(1280px,96vw);max-width:none;max-height:96vh;border:0;border-radius:14px;padding:0;background:#101b35;color:#fff;box-shadow:0 24px 80px #0006;}
+    dialog::backdrop {background:#0f172ad9;}
+    .viewer-top {padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .viewer-top h2 {font-size:1rem;margin:0;line-height:1.3;}
+    .viewer-image {display:block;width:100%;height:auto;max-height:73vh;object-fit:contain;background:#0f172a;}
+    .viewer-bottom {display:flex;gap:9px;justify-content:space-between;align-items:center;padding:12px 16px;flex-wrap:wrap;}
+    .viewer-bottom a {color:#dbeafe;font-size:.85rem;}
+    .viewer-btn {font:inherit;font-size:.91rem;color:#fff;background:#253c67;border:1px solid #6b83ad;border-radius:8px;cursor:pointer;padding:8px 12px;}
+    .viewer-btn:focus-visible {outline:3px solid #eab308;outline-offset:2px;}
+    .viewer-btn:disabled {opacity:.4;cursor:default;}
+    @media(max-width:760px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.case-summary,.model-grid,.report-grid{grid-template-columns:1fr;}.case-intro{padding-top:28px;}.case-header{padding-bottom:30px;}.metric{padding:14px}.metric strong{font-size:1.45rem;}}
+
+    .container {width:min(1660px,calc(100% - 64px));}
+    body {line-height:1.48;}
+    .case-header {padding:14px 0 24px;}
+    .case-intro {padding-top:20px;max-width:1150px;}
+    .case-intro h1 {font-size:clamp(1.9rem,3.4vw,2.85rem);margin:7px 0 9px;}
+    .case-intro p {max-width:980px;font-size:.95rem;}
+    .actions {margin-top:14px;gap:8px;}
+    .btn {padding:9px 13px;font-size:.86rem;}
+    .case-main {padding:20px 0 30px;}
+    .case-main section {margin-bottom:22px;}
+    .section-heading {margin-bottom:10px;}
+    .section-heading h2 {font-size:1.35rem;}
+    .section-heading p {font-size:.89rem;}
+    .card,.metric {padding:15px;border-radius:12px;}
+    .metric strong {font-size:1.55rem;}
+    .metric span {margin-top:4px;}
+    .case-summary,.metric-grid,.model-grid,.report-grid {gap:12px;}
+    .report-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .social-case .report-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .social-case .report-image img {aspect-ratio:16/9;}
+    .report-copy {padding:12px 14px;}
+    .report-copy h3 {font-size:1rem;margin-bottom:4px;}
+    .report-copy p {font-size:.85rem;}
+    .model-list {gap:5px;margin-top:6px;}
+    .model-list li {padding:6px 9px;}
+    .technical-notes {margin-top:12px;}
+    .technical-notes li {margin:6px 0;}
+    @media(max-width:1050px){.container{width:calc(100% - 40px);}.report-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:720px){.container{width:calc(100% - 28px);}.case-intro{padding-top:16px;}.case-header{padding-bottom:20px;}.case-summary,.model-grid,.report-grid,.social-case .report-grid{grid-template-columns:1fr;}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.metric{padding:12px;}.metric strong{font-size:1.25rem;}}
+
+</style>
+</head>
+<body class="social-case">
+  <header class="case-header">
+    <div class="container">
+      <nav aria-label="Case study navigation">
+        <a class="brand" href="../index.html">PRATYUSHA DUTTA</a>
+        <div class="nav-links"><a href="../index.html#projects">← Back to portfolio</a><a href="#report-pages">Report pages</a><a href="#technical">Technical details</a></div>
+      </nav>
+      <div class="case-intro">
+        <div class="eyebrow">Portfolio project · Digital marketing</div>
+        <h1>Social Media Intelligence 360</h1>
+        <p>A Power BI analytics solution that unifies organic content, community growth and paid campaign performance across Instagram, Facebook, TikTok, YouTube and X.</p>
+        <div class="actions"><a class="btn btn-light" href="https://github.com/pratyushadutta7557-design/Social_Media_Intelligence_360" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a><a class="btn btn-outline" href="#report-pages">Explore report screenshots</a></div>
+      </div>
+    </div>
+  </header>
+  <main class="container case-main">
+    <section aria-label="Project scope"><div class="metric-grid">
+      <div class="metric"><strong>4</strong><span>Power BI report pages</span></div>
+      <div class="metric"><strong>5 + 4</strong><span>Dimension and fact tables</span></div>
+      <div class="metric"><strong>59</strong><span>DAX measures</span></div>
+      <div class="metric"><strong>2 years</strong><span>Dec 2024 – Nov 2026</span></div>
+    </div></section>
+    <section id="overview">
+      <div class="section-heading"><h2>Project overview</h2></div>
+      <div class="case-summary">
+        <article class="card"><h3>Business objective</h3><p>Bring fragmented platform reporting into one view, allowing marketing teams to compare organic engagement, follower growth, content performance and paid campaign efficiency.</p></article>
+        <article class="card"><h3>Analytical approach</h3><p>Analyze 74,124 fact rows and 3,431 dimension rows using daily activity tables, month-end demographic snapshots, prior-year comparisons, budget and performance targets, and a shared date dimension.</p></article>
+      </div>
+    </section>
+    <section id="report-pages">
+      <div class="section-heading"><h2>Report pages</h2><p>Select a screenshot to enlarge it. Static previews of the Power BI report.</p></div>
+      <div class="report-grid"><article class="report-card">
+            <a class="report-image" href="../assets/projects/social-media-360/01_Social_Overview.png" aria-label="Enlarge Social overview screenshot" data-index="0">
+              <img src="../assets/projects/social-media-360/01_Social_Overview.png" alt="Social overview Power BI dashboard" loading="lazy" width="1303" height="731">
+              <span class="enlarge" aria-hidden="true">⤢</span>
+            </a>
+            <div class="report-copy"><h3>Social overview</h3><p>Compare impressions, engagement and follower growth across channels, distinguishing organic from paid reach and performance against targets.</p></div>
+          </article>
+<article class="report-card">
+            <a class="report-image" href="../assets/projects/social-media-360/02_Content_Intelligence.png" aria-label="Enlarge Content intelligence screenshot" data-index="1">
+              <img src="../assets/projects/social-media-360/02_Content_Intelligence.png" alt="Content intelligence Power BI dashboard" loading="lazy" width="1302" height="735">
+              <span class="enlarge" aria-hidden="true">⤢</span>
+            </a>
+            <div class="report-copy"><h3>Content intelligence</h3><p>Explore content formats, themes, posting times, engagement efficiency, video completion and leading posts.</p></div>
+          </article>
+<article class="report-card">
+            <a class="report-image" href="../assets/projects/social-media-360/03_Audience_Community.png" aria-label="Enlarge Audience &amp; community screenshot" data-index="2">
+              <img src="../assets/projects/social-media-360/03_Audience_Community.png" alt="Audience &amp; community Power BI dashboard" loading="lazy" width="1305" height="738">
+              <span class="enlarge" aria-hidden="true">⤢</span>
+            </a>
+            <div class="report-copy"><h3>Audience &amp; community</h3><p>Examine follower growth, platform contribution and month-end demographic composition by age, gender and geography.</p></div>
+          </article>
+<article class="report-card">
+            <a class="report-image" href="../assets/projects/social-media-360/04_Paid_Social_Conversion.png" aria-label="Enlarge Paid social &amp; conversion screenshot" data-index="3">
+              <img src="../assets/projects/social-media-360/04_Paid_Social_Conversion.png" alt="Paid social &amp; conversion Power BI dashboard" loading="lazy" width="1303" height="736">
+              <span class="enlarge" aria-hidden="true">⤢</span>
+            </a>
+            <div class="report-copy"><h3>Paid social &amp; conversion</h3><p>Evaluate ad spending, ROAS, acquisition costs, conversion funnel and campaign budget variance.</p></div>
+          </article>
+</div>
+    </section>
+    <section id="technical">
+      <div class="section-heading"><h2>Technical details</h2><p>Import-mode star schema using daily account, content and paid campaign facts plus a monthly audience snapshot.</p></div>
+      <div class="skills" style="margin:0 0 12px"><span class="skill">Power BI Desktop</span><span class="skill">Power Query (M)</span><span class="skill">DAX</span><span class="skill">Import Mode</span><span class="skill">Star Schema</span><span class="skill">PBIP</span><span class="skill">GitHub</span></div>
+      <div class="model-grid">
+        <article class="card"><h3>5 dimension tables</h3><ul class="model-list"><li>DimDate</li><li>DimAccount</li><li>DimContent</li><li>DimCampaign</li><li>DimAudience</li></ul></article>
+        <article class="card"><h3>4 fact tables</h3><ul class="model-list"><li>FactAccountDaily</li><li>FactContentDaily</li><li>FactPaidSocialDaily</li><li>FactAudienceMonthly</li></ul></article>
+      </div>
+      <article class="card technical-notes">
+        <h3>Semantic model &amp; report development</h3>
+        <ul>
+          <li><strong>Data ingestion:</strong> Nine CSV files imported through Power Query; synthetic data spans 1 Dec 2024 to 30 Nov 2026.</li>
+          <li><strong>Modeling:</strong> Shared dimensions and four facts at their respective daily or monthly grains.</li>
+          <li><strong>DAX:</strong> Engagement rates, impressions, follower growth, video metrics, paid spend, CPA, CPC, ROAS and period comparisons.</li>
+          <li><strong>Metric rules:</strong> Follower balances are semi-additive; audience demographics are monthly snapshots; ROAS uses attributed revenue divided by advertising spend.</li>
+          <li><strong>Deliverables:</strong> Power BI project, source datasets, data dictionary, KPI/DAX catalog, build specification and screenshots in the repository.</li>
+        </ul>
+        <div class="project-actions"><a class="btn btn-blue" href="https://github.com/pratyushadutta7557-design/Social_Media_Intelligence_360" target="_blank" rel="noopener noreferrer">View project files on GitHub ↗</a><a class="btn btn-border" href="../index.html#projects">Back to all projects</a></div>
+      </article>
+      <p class="case-label" style="margin-top:10px">Portfolio demonstration using synthetic data; not live platform metrics or real customer data.</p>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year">2026</span> Pratyusha Dutta · Power BI &amp; Microsoft Fabric Developer</div></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-top"><h2 id="viewer-title"></h2><button class="viewer-btn" type="button" id="close">Close ✕</button></div>
+    <img class="viewer-image" id="viewer-image" alt="">
+    <div class="viewer-bottom"><button class="viewer-btn" type="button" id="prev">← Previous</button><span id="viewer-count" aria-live="polite"></span><a id="original" href="#" target="_blank" rel="noopener">Open original image ↗</a><button class="viewer-btn" type="button" id="next">Next →</button></div>
+  </dialog>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const pages = [{"file": "01_Social_Overview.png", "title": "Social overview"}, {"file": "02_Content_Intelligence.png", "title": "Content intelligence"}, {"file": "03_Audience_Community.png", "title": "Audience & community"}, {"file": "04_Paid_Social_Conversion.png", "title": "Paid social & conversion"}];
+    const viewer = document.getElementById('viewer');
+    const title = document.getElementById('viewer-title');
+    const image = document.getElementById('viewer-image');
+    const count = document.getElementById('viewer-count');
+    const original = document.getElementById('original');
+    const prev = document.getElementById('prev'), next = document.getElementById('next');
+    let current = 0, opener = null;
+    function show(index) {
+      current = Math.max(0, Math.min(pages.length - 1, index));
+      const page = pages[current], path = '../assets/projects/social-media-360/' + page.file;
+      title.textContent = page.title; image.src = path; image.alt = page.title + ' Power BI dashboard'; original.href = path;
+      count.textContent = (current + 1) + ' / ' + pages.length;
+      prev.disabled = current === 0; next.disabled = current === pages.length - 1;
+    }
+    document.querySelectorAll('.report-image').forEach(link => link.addEventListener('click', event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault(); opener = link; show(Number(link.dataset.index)); viewer.showModal(); document.getElementById('close').focus();
+    }));
+    document.getElementById('close').addEventListener('click', () => viewer.close());
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') {event.preventDefault(); show(current - 1);}
+      if (event.key === 'ArrowRight') {event.preventDefault(); show(current + 1);}
+    });
+    viewer.addEventListener('click', event => {if(event.target === viewer) viewer.close();});
+    viewer.addEventListener('close', () => {if(opener) opener.focus();});
+  </script>
+</body>
+</html>

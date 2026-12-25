@@ -141,6 +141,37 @@
     .viewer-btn:focus-visible {outline:3px solid #eab308;outline-offset:2px;}
     .viewer-btn:disabled {opacity:.4;cursor:default;}
     @media(max-width:760px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.case-summary,.model-grid,.report-grid{grid-template-columns:1fr;}.case-intro{padding-top:28px;}.case-header{padding-bottom:30px;}.metric{padding:14px}.metric strong{font-size:1.45rem;}}
+
+    .container {width:min(1660px,calc(100% - 64px));}
+    body {line-height:1.48;}
+    .case-header {padding:14px 0 24px;}
+    .case-intro {padding-top:20px;max-width:1150px;}
+    .case-intro h1 {font-size:clamp(1.9rem,3.4vw,2.85rem);margin:7px 0 9px;}
+    .case-intro p {max-width:980px;font-size:.95rem;}
+    .actions {margin-top:14px;gap:8px;}
+    .btn {padding:9px 13px;font-size:.86rem;}
+    .case-main {padding:20px 0 30px;}
+    .case-main section {margin-bottom:22px;}
+    .section-heading {margin-bottom:10px;}
+    .section-heading h2 {font-size:1.35rem;}
+    .section-heading p {font-size:.89rem;}
+    .card,.metric {padding:15px;border-radius:12px;}
+    .metric strong {font-size:1.55rem;}
+    .metric span {margin-top:4px;}
+    .case-summary,.metric-grid,.model-grid,.report-grid {gap:12px;}
+    .report-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .social-case .report-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .social-case .report-image img {aspect-ratio:16/9;}
+    .report-copy {padding:12px 14px;}
+    .report-copy h3 {font-size:1rem;margin-bottom:4px;}
+    .report-copy p {font-size:.85rem;}
+    .model-list {gap:5px;margin-top:6px;}
+    .model-list li {padding:6px 9px;}
+    .technical-notes {margin-top:12px;}
+    .technical-notes li {margin:6px 0;}
+    @media(max-width:1050px){.container{width:calc(100% - 40px);}.report-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:720px){.container{width:calc(100% - 28px);}.case-intro{padding-top:16px;}.case-header{padding-bottom:20px;}.case-summary,.model-grid,.report-grid,.social-case .report-grid{grid-template-columns:1fr;}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.metric{padding:12px;}.metric strong{font-size:1.25rem;}}
+
 </style>
 </head>
 <body>
