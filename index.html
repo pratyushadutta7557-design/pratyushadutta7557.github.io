@@ -31,17 +31,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 h1{font-size:clamp(1.95rem,2.6vw,2.75rem);line-height:1.12;letter-spacing:-.95px;margin:3px 0 5px;font-weight:760}
 .hero h2{font-size:clamp(.99rem,1.35vw,1.28rem);margin:0 0 6px;color:#e0ecfa;font-weight:600;line-height:1.25}
 .hero p{font-size:.86rem;color:#e2edfa;max-width:780px;margin:0;line-height:1.43}
-.hero-actions{display:flex;flex-direction:column;gap:11px;align-items:flex-start;min-width:0}
-.hero-certs{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.hero-actions{display:flex;flex-direction:column;gap:7px;align-items:flex-end;min-width:0}
+.hero-certs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px}
 .hero-certs .cert-label{font-size:.72rem;color:#dbeafe;font-weight:650;margin-right:3px}
 .hero-certs a{font-size:.72rem;font-weight:750;color:#fff;text-decoration:none;border:1px solid #a8c5e466;background:#ffffff12;padding:4px 7px;border-radius:5px}
 .hero-certs a:hover{background:#ffffff25}
-.actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:5px;text-decoration:none;border:1px solid transparent;border-radius:6px;padding:7px 10px;font-size:.79rem;line-height:1.3;font-weight:700;cursor:pointer;white-space:nowrap}
-.btn-light{background:#fff;color:var(--navy);border-color:#fff}
-.btn-light:hover{background:#e9f2fc}
-.btn-outline{background:transparent;color:#fff;border-color:#c3d8ee88}
-.btn-outline:hover{background:#ffffff19}
+.actions .hero-action{min-height:44px;padding:5px 11px 5px 6px;border-radius:9px;gap:8px;font-size:.82rem;box-shadow:0 2px 5px #0b1b3122;transition:background .16s,border-color .16s,box-shadow .16s;line-height:1.15}
+.action-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:6px}
+.resume-action{background:#fff;color:var(--navy);border-color:#fff}
+.resume-action .action-icon{background:#e8f1fb;color:#195daa}
+.resume-action:hover{background:#eaf3ff;border-color:#d5e6f9;box-shadow:0 3px 9px #0b1b3140}
+.contact-action{background:#ffffff12;color:#fff;border-color:#b8d0eb88}
+.contact-action .action-icon{background:#ffffff18;color:#f0f7ff}
+.contact-action:hover{background:#ffffff25;border-color:#d3e7fa;box-shadow:0 3px 9px #0b1b3133}
+@media(prefers-reduced-motion:reduce){.actions .hero-action{transition:none}}
 .btn-blue{color:white;background:var(--blue);border-color:var(--blue)}
 .btn-blue:hover{background:#15518f}
 .btn-border{color:var(--navy);background:white;border-color:#cbd7e5}
@@ -76,35 +81,44 @@ a.project-preview:focus-visible{outline-offset:-3px}
 .placeholder-mark{width:42px;height:30px;border:2px solid #93a9c1;border-radius:5px;position:relative;background:linear-gradient(90deg,transparent 23%,#93a9c1 23%,#93a9c1 31%,transparent 31%,transparent 45%,#93a9c1 45%,#93a9c1 53%,transparent 53%,transparent 66%,#93a9c1 66%,#93a9c1 74%,transparent 74%);background-size:100% 50%;background-position:center;background-repeat:no-repeat}
 .future .project-description{justify-content:flex-start}
 .future .project-description p{color:#63758a}
-.skill-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.skill-brief{padding:8px 11px;min-width:0}
-.skill-brief+.skill-brief{border-left:1px solid var(--line)}
-.skill-brief h3{font-size:.83rem;line-height:1.28;font-weight:720;margin:0 0 4px;color:var(--navy)}
-.skill-brief p{margin:0;font-size:.77rem;line-height:1.4;color:var(--muted)}
-.skills-details{margin:5px 0 0}
-.skills-details summary{cursor:pointer;width:fit-content;font-size:.78rem;font-weight:700;color:var(--blue);padding:3px 0}
-.skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:6px}
+.skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:0}
 .skill-group{padding:8px 10px}
 .skill-group h3{font-size:.83rem;line-height:1.25;margin:0 0 5px;color:var(--navy)}
 .skills{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 5px}
 .skill{font-size:.75rem;color:var(--muted);line-height:1.35}
 .skill:not(:last-child)::after{content:" ·";color:#90a1b4;margin-left:1px}
-.about-card{padding:10px 12px}
-.about-card p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.45}
-.experience{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:9px}
-.job{padding:10px 12px}
-.job-top{display:flex;justify-content:space-between;align-items:baseline;gap:5px 8px;flex-wrap:wrap}
-.job h3{font-size:.93rem;margin:0;color:var(--navy);line-height:1.3}
-.company{color:var(--blue);font-size:.81rem;font-weight:700;margin-top:2px}
-.date{color:var(--muted);font-size:.76rem;font-weight:550;white-space:nowrap}
-.job ul{margin:5px 0 0;padding-left:16px}
-.job li{font-size:.81rem;line-height:1.42;margin:4px 0}
-.job li::marker{color:#6a87a8}
-.job details{padding-top:5px;border-top:1px solid var(--line);margin-top:5px}
-.job summary{font-size:.76rem;color:var(--blue);font-weight:650;cursor:pointer;width:fit-content}
-.career-update{padding:8px 11px;background:#f0f5fc;border:1px solid #d1dfef;border-radius:8px;margin:7px 0 0}
-.career-update h3{font-size:.86rem;color:var(--navy);margin:0;line-height:1.3}
-.career-update p{font-size:.79rem;line-height:1.35;color:var(--muted);margin:4px 0 0}
+
+/* Career timeline: roles and dates beside a continuous vertical rail. */
+.experience-timeline{list-style:none;margin:0;padding:4px 12px}
+.timeline-row{display:grid;grid-template-columns:minmax(195px,24%) 28px minmax(0,1fr);align-items:stretch;position:relative}
+.timeline-meta{text-align:right;padding:12px 6px 12px 0;align-self:start}
+.timeline-meta h3{font-size:.93rem;line-height:1.3;margin:0;color:var(--navy);font-weight:720}
+.company{color:var(--blue);font-size:.8rem;font-weight:700;margin-top:3px}
+.date{font-size:.76rem;color:var(--muted);font-weight:550;margin-top:4px}
+.timeline-node{position:relative;display:block;grid-column:2;grid-row:1;align-self:stretch}
+.timeline-node::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:#c9d7e7}
+.timeline-node::after{content:"";position:absolute;left:50%;top:16px;width:10px;height:10px;transform:translateX(-50%);border-radius:50%;background:#fff;border:2px solid #4877a7;box-shadow:0 0 0 3px #fff}
+.timeline-row:first-child .timeline-node::before{top:20px}
+.timeline-row:last-child .timeline-node::before{bottom:auto;height:20px}
+.current .timeline-node::after{background:var(--blue);border-color:var(--blue)}
+.timeline-content{min-width:0;padding:12px 0 12px 6px}
+.timeline-row:not(:last-child) .timeline-content{border-bottom:1px solid #e3eaf2}
+.timeline-content p{font-size:.81rem;color:var(--muted);line-height:1.43;margin:0}
+.timeline-content ul{margin:0;padding-left:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:6px}
+.timeline-content li{font-size:.81rem;line-height:1.43;color:var(--ink);padding-right:5px}
+.timeline-content li::marker{color:#6a87a8}
+@media(max-width:1100px){.timeline-content ul{grid-template-columns:1fr;row-gap:4px}}
+@media(max-width:640px){
+ .experience-timeline{padding:4px 9px}
+ .timeline-row{grid-template-columns:22px minmax(0,1fr)}
+ .timeline-node{grid-column:1;grid-row:1/3}
+ .timeline-meta{grid-column:2;grid-row:1;text-align:left;padding:10px 0 5px 4px}
+ .timeline-meta h3{font-size:.9rem}
+ .timeline-content{grid-column:2;grid-row:2;padding:0 0 10px 4px}
+ .timeline-node::after{top:13px}
+ .timeline-row:first-child .timeline-node::before{top:17px}
+ .timeline-row:last-child .timeline-node::before{height:17px}
+}
 .bottom-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr) minmax(0,1fr);gap:10px;align-items:start}
 .bottom-grid section{margin:0}
 .cert-grid{display:grid;grid-template-columns:1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
@@ -123,7 +137,7 @@ a.project-preview:focus-visible{outline-offset:-3px}
 .contact-item a:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:10px 0;font-size:.75rem;color:var(--muted);text-align:center}
 @media(max-width:1250px){.container{width:calc(100% - 38px)}.hero{grid-template-columns:96px minmax(0,1.35fr) minmax(290px,.9fr);gap:12px}.photo-frame{width:96px}.project-preview{height:clamp(138px,12vw,180px)}}
-@media(max-width:1020px){.hero{grid-template-columns:90px minmax(0,1fr)}.photo-frame{width:90px}.hero-actions{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.project-track{grid-auto-columns:calc((100% - 10px)/2)}.project-preview{height:clamp(150px,18vw,205px)}.skill-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-brief:nth-child(3){border-left:0}.skill-brief:nth-child(n+3){border-top:1px solid var(--line)}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.experience{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-panel{grid-column:1/-1}}
+@media(max-width:1020px){.hero{grid-template-columns:90px minmax(0,1fr)}.photo-frame{width:90px}.hero-actions{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}.project-track{grid-auto-columns:calc((100% - 10px)/2)}.project-preview{height:clamp(150px,18vw,205px)}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-panel{grid-column:1/-1}}
 @media(max-width:640px){
  html{scroll-padding-top:100px}
  .container{width:calc(100% - 24px)}
@@ -138,7 +152,9 @@ footer{border-top:1px solid var(--line);padding:10px 0;font-size:.75rem;color:va
  .eyebrow{font-size:.65rem}
  .hero-actions{flex-direction:column;align-items:flex-start;gap:8px}
  .hero-certs a,.hero-certs .cert-label{font-size:.67rem}
- .actions .btn{font-size:.73rem;padding:6px 8px}
+ .actions .hero-action{font-size:.76rem;min-height:42px;padding:5px 8px 5px 5px;gap:6px}
+ .actions{gap:6px}
+ .action-icon{width:28px;height:28px;flex-basis:28px}
  main{padding:12px 0}
  section{margin-bottom:12px}
  .section-heading h2{font-size:1.08rem}
@@ -149,13 +165,12 @@ footer{border-top:1px solid var(--line);padding:10px 0;font-size:.75rem;color:va
  .project-preview{height:clamp(158px,44vw,205px)}
  .project-description{padding:8px 10px}
  .project-description h3{font-size:.94rem}
- .skill-brief{padding:8px 9px}
- .skill-brief h3{font-size:.79rem}
- .skill-brief p{font-size:.73rem}
+ 
+ 
+ 
  .skill-grid{grid-template-columns:1fr}
- .experience,.bottom-grid{grid-template-columns:1fr}
+ .bottom-grid{grid-template-columns:1fr}
  .contact-panel{grid-column:auto}
- .career-update .job-top{gap:3px}
 }
 @media(max-width:360px){.container{width:calc(100% - 18px)}.hero{grid-template-columns:57px minmax(0,1fr)}.photo-frame{width:57px}h1{font-size:1.52rem}.carousel-btn{padding:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-track{scroll-behavior:auto}}
@@ -166,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:10px 0;font-size:.75rem;color:va
   <div class="topbar">
     <nav class="container site-nav" aria-label="Main navigation">
       <a class="brand" href="#home">Pratyusha Dutta</a>
-      <div class="nav-links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About Me</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div>
+      <div class="nav-links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div>
     </nav>
   </div>
   <header class="container hero-wrap" id="home">
@@ -177,10 +192,19 @@ footer{border-top:1px solid var(--line);padding:10px 0;font-size:.75rem;color:va
         <h1>Pratyusha Dutta</h1>
         <h2>Power BI &amp; Microsoft Fabric Developer</h2>
         <p>Building enterprise analytics solutions that turn complex data into actionable business insights.</p>
+        <div class="hero-certs" aria-label="Microsoft certifications"><span class="cert-label">Microsoft Certified</span><a href="#certifications" title="Power BI Data Analyst Associate">PL-300</a><a href="#certifications" title="Fabric Analytics Engineer Associate">DP-600</a><a href="#certifications" title="Fabric Data Engineer Associate">DP-700</a></div>
       </div>
       <div class="hero-actions">
-        <div class="hero-certs" aria-label="Microsoft certifications"><span class="cert-label">Microsoft Certified</span><a href="#certifications" title="Power BI Data Analyst Associate">PL-300</a><a href="#certifications" title="Fabric Analytics Engineer Associate">DP-600</a><a href="#certifications" title="Fabric Data Engineer Associate">DP-700</a></div>
-        <div class="actions"><a class="btn btn-light" href="#projects">Explore Projects</a><a class="btn btn-outline" href="Pratyusha_Dutta_Power_BI_Fabric_Developer.pdf" download>Download Resume</a><a class="btn btn-outline" href="#contact">Contact Me</a></div>
+        <div class="actions" aria-label="Resume and contact">
+          <a class="btn hero-action resume-action" href="Pratyusha_Dutta_Power_BI_Fabric_Developer.pdf" download>
+            <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>
+            <span>Download Resume</span>
+          </a>
+          <a class="btn hero-action contact-action" href="#contact">
+            <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span>Contact Me</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -207,13 +231,7 @@ footer{border-top:1px solid var(--line);padding:10px 0;font-size:.75rem;color:va
     </section>
     <section id="skills">
       <div class="section-heading"><h2>Technical Skills</h2></div>
-      <div class="skill-summary">
-        <article class="skill-brief"><h3>Power BI &amp; Reporting</h3><p>Power BI Desktop · Service · DAX · Power Query</p></article>
-        <article class="skill-brief"><h3>Data Modeling &amp; SQL</h3><p>SQL Server · T-SQL · Star Schema · Semantic Models · RLS</p></article>
-        <article class="skill-brief"><h3>Fabric &amp; Data Integration</h3><p>OneLake · Lakehouse · Spark · Direct Lake · ADF · ETL/ELT</p></article>
-        <article class="skill-brief"><h3>Performance &amp; Delivery</h3><p>Query Optimization · Incremental Refresh · Git · CI/CD</p></article>
-      </div>
-      <details class="skills-details"><summary>View all technical skills</summary><div class="skill-grid">
+      <div class="skill-grid">
         <article class="card skill-group"><h3>Power BI &amp; Business Intelligence</h3><div class="skills">
           <span class="skill">Power BI Desktop</span><span class="skill">Power BI Service</span><span class="skill">Paginated Reports</span><span class="skill">Dashboard Development</span><span class="skill">Data Visualization</span><span class="skill">KPI Reporting</span>
         </div></article>
@@ -238,34 +256,33 @@ footer{border-top:1px solid var(--line);padding:10px 0;font-size:.75rem;color:va
         <article class="card skill-group"><h3>Performance Optimization &amp; DevOps</h3><div class="skills">
           <span class="skill">Report Performance Tuning</span><span class="skill">Semantic Model Optimization</span><span class="skill">Git</span><span class="skill">CI/CD Workflows</span>
         </div></article>
-      </div></details>
-    </section>
-    <section id="about">
-      <div class="section-heading"><h2>About Me</h2></div>
-      <div class="card about-card"><p>Microsoft-certified Power BI and Microsoft Fabric Developer with experience across enterprise reporting, SQL Server, Azure Data Factory, dimensional modeling, DAX, ETL/ELT, Power BI Service deployment and production support.</p></div>
+      </div>
     </section>
     <section id="experience">
       <div class="section-heading"><h2>Professional Experience</h2></div>
-      <div class="experience">
-        <article class="card job">
-          <div class="job-top"><div><h3>Consultant – Data Visualization</h3><div class="company">QBA Worldwide</div></div><div class="date">Apr 2024 – Dec 2025</div></div>
-          <ul><li>Developed and deployed enterprise Power BI dashboards across Sales, Retail, HR and Operations, implementing advanced DAX, business KPIs and Row-Level Security (RLS).</li><li>Developed and optimized data models with SQL Server, Power Query and Star Schema design for datasets containing over 5 million records; improved report load times by up to 50%.</li></ul>
-          <details><summary>Additional responsibilities (3)</summary><ul><li>Developed and maintained Azure Data Factory ETL/ELT pipelines and contributed to Microsoft Fabric Pipelines for data ingestion, orchestration and reporting data preparation.</li><li>Worked with OneLake, Lakehouse and Warehouse to transform data, prepare curated analytical tables and integrate with Power BI semantic models.</li><li>Published and maintained reports and semantic models in Power BI Service, supported Git and CI/CD deployments, and investigated refresh failures, connectivity issues and reporting discrepancies.</li></ul></details>
-        </article>
-        <article class="card job">
-          <div class="job-top"><div><h3>Senior Officer – Analyst</h3><div class="company">Wipro Limited</div></div><div class="date">Apr 2019 – Mar 2024</div></div>
-          <ul><li>Developed and maintained 20+ Power BI dashboards using Import Mode and DirectQuery for operational analysis and business performance monitoring.</li><li>Automated recurring reporting with Power BI, SQL Server and Power Query, reducing manual reporting effort by approximately 60%.</li></ul>
-          <details><summary>Additional responsibilities (3)</summary><ul><li>Developed Star and Snowflake Schema models, advanced DAX and time-intelligence calculations; optimized SQL queries and Power Query transformations.</li><li>Published and maintained reports in Power BI Service, configured scheduled refresh and gateway connections, and implemented Incremental Refresh for applicable historical and transactional datasets.</li><li>Monitored semantic model refreshes, investigated data discrepancies, validated KPIs against source systems and implemented report enhancements.</li></ul></details>
-        </article>
-        <article class="card job">
-          <div class="job-top"><div><h3>Customer Service Representative</h3><div class="company">Concentrix</div></div><div class="date">Nov 2017 – Apr 2019</div></div>
-          <ul><li>Supported customer operations, operational reporting and business process improvement.</li><li>Prepared operational reports and worked with internal teams to monitor business performance indicators.</li></ul>
-        </article>
-      </div>
-    <article class="career-update" id="career-break">
-  <div class="job-top"><h3>Professional Development &amp; Independent BI Projects</h3><span class="date">Jan 2026 – Present</span></div>
-  <p>Planned career break; continued hands-on Microsoft Fabric learning and independent Power BI portfolio projects.</p>
-</article></section>
+      <ol class="card experience-timeline" aria-label="Career timeline, most recent first">
+        <li class="timeline-row current" id="career-break">
+          <div class="timeline-meta"><h3>Professional Development &amp; Independent BI Projects</h3><div class="date">Jan 2026 – Present</div></div>
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="timeline-content"><p>Planned career break; continued hands-on Microsoft Fabric learning and independent Power BI portfolio projects.</p></div>
+        </li>
+        <li class="timeline-row">
+          <div class="timeline-meta"><h3>Consultant – Data Visualization</h3><div class="company">QBA Worldwide</div><div class="date">Apr 2024 – Dec 2025</div></div>
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="timeline-content"><ul><li>Developed and deployed enterprise Power BI dashboards across Sales, Retail, HR and Operations, implementing advanced DAX, business KPIs and Row-Level Security (RLS).</li><li>Developed and optimized data models with SQL Server, Power Query and Star Schema design for datasets containing over 5 million records; improved report load times by up to 50%.</li><li>Developed and maintained Azure Data Factory ETL/ELT pipelines and contributed to Microsoft Fabric Pipelines for data ingestion, orchestration and reporting data preparation.</li><li>Worked with OneLake, Lakehouse and Warehouse to transform data, prepare curated analytical tables and integrate with Power BI semantic models.</li><li>Published and maintained reports and semantic models in Power BI Service, supported Git and CI/CD deployments, and investigated refresh failures, connectivity issues and reporting discrepancies.</li></ul></div>
+        </li>
+        <li class="timeline-row">
+          <div class="timeline-meta"><h3>Senior Officer – Analyst</h3><div class="company">Wipro Limited</div><div class="date">Apr 2019 – Mar 2024</div></div>
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="timeline-content"><ul><li>Developed and maintained 20+ Power BI dashboards using Import Mode and DirectQuery for operational analysis and business performance monitoring.</li><li>Automated recurring reporting with Power BI, SQL Server and Power Query, reducing manual reporting effort by approximately 60%.</li><li>Developed Star and Snowflake Schema models, advanced DAX and time-intelligence calculations; optimized SQL queries and Power Query transformations.</li><li>Published and maintained reports in Power BI Service, configured scheduled refresh and gateway connections, and implemented Incremental Refresh for applicable historical and transactional datasets.</li><li>Monitored semantic model refreshes, investigated data discrepancies, validated KPIs against source systems and implemented report enhancements.</li></ul></div>
+        </li>
+        <li class="timeline-row">
+          <div class="timeline-meta"><h3>Customer Service Representative</h3><div class="company">Concentrix</div><div class="date">Nov 2017 – Apr 2019</div></div>
+          <span class="timeline-node" aria-hidden="true"></span>
+          <div class="timeline-content"><ul><li>Supported customer operations, operational reporting and business process improvement.</li><li>Prepared operational reports and worked with internal teams to monitor business performance indicators.</li></ul></div>
+        </li>
+      </ol>
+    </section>
     <div class="bottom-grid">
       <section id="certifications">
       <div class="section-heading"><h2>Certifications</h2></div>
