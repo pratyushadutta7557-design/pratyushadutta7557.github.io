@@ -100,6 +100,120 @@
     .project-actions .btn {font-size:.9rem;}
     @media(max-width:800px){.project-feature{grid-template-columns:1fr;gap:18px;}}
 
+  
+    /* Compact portfolio layout */
+    .container {width:min(1760px,calc(100% - 80px));}
+    body {line-height:1.48;}
+    header {padding:14px 0 22px;}
+    nav {padding-bottom:12px;border-bottom:1px solid rgba(219,234,254,.22);}
+    .nav-links {gap:6px 16px;}
+    .nav-links a {font-size:.88rem;}
+    .hero {padding-top:18px;grid-template-columns:148px minmax(0,1.5fr) minmax(300px,.9fr);gap:24px;align-items:center;}
+    .photo-frame {grid-column:1;grid-row:1;max-width:148px;aspect-ratio:3/4;border-radius:16px;}
+    .hero-copy {grid-column:2;min-width:0;}
+    .hero .quick-facts {grid-column:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .hero .fact {background:rgba(255,255,255,.09);border:1px solid rgba(219,234,254,.22);padding:10px 12px;border-radius:9px;}
+    .hero .fact strong {color:white;font-size:1.3rem;margin-bottom:4px;}
+    .hero .fact span {color:#e0eaff;font-size:.78rem;line-height:1.35;}
+    .eyebrow {font-size:.72rem;letter-spacing:1.2px;}
+    h1 {font-size:clamp(2.15rem,3.5vw,3.45rem);margin:7px 0 5px;letter-spacing:-1.3px;}
+    .hero h2 {font-size:clamp(1rem,1.55vw,1.36rem);margin:0 0 9px;line-height:1.3;}
+    .hero p {max-width:850px;font-size:.93rem;line-height:1.5;}
+    .actions {gap:9px;margin-top:14px;}
+    .btn {padding:9px 13px;border-radius:8px;font-size:.85rem;line-height:1.4;}
+    main {padding:22px 0 35px;}
+    section {margin-bottom:20px;scroll-margin-top:18px;}
+    .section-heading {margin-bottom:10px;}
+    .section-heading h2 {font-size:1.35rem;margin:0 0 3px;letter-spacing:-.3px;}
+    .section-heading p {font-size:.88rem;}
+    .card {padding:16px;border-radius:12px;box-shadow:0 4px 12px rgba(15,23,42,.03);}
+    .project-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;}
+    .project-feature {display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:14px;align-items:center;}
+    .project-preview {border-radius:9px;}
+    .project-preview img {aspect-ratio:16/9;object-fit:contain;background:#f1f5f9;}
+    .project-type {font-size:.72rem;letter-spacing:.4px;margin-bottom:4px;}
+    .project-feature h3 {font-size:1.12rem;line-height:1.25;margin:0 0 7px;}
+    .project-feature p {font-size:.85rem;line-height:1.45;margin:0 0 8px;color:var(--muted);}
+    .project-stats {gap:7px 15px;margin:9px 0;align-items:start;}
+    .project-stats strong {font-size:1.13rem;line-height:1.2;}
+    .project-stats span {font-size:.69rem;line-height:1.25;}
+    .project-actions {gap:7px;margin-top:10px;}
+    .project-actions .btn {font-size:.79rem;padding:8px 10px;}
+    .profile-columns {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:start;}
+    .profile-column {min-width:0;}
+    .profile-column section:last-child {margin-bottom:0;}
+    .about-grid {grid-template-columns:1fr;gap:8px;}
+    .about-grid .card {font-size:.92rem;}
+    .about-grid p {margin:0 0 8px;}
+    .experience {gap:10px;}
+    .job-top {gap:4px 9px;margin-bottom:6px;align-items:baseline;}
+    .job h3 {font-size:1rem;}
+    .date {font-size:.78rem;}
+    .company {font-size:.86rem;}
+    .job ul {padding-left:18px;margin-top:5px;}
+    .job li {font-size:.88rem;margin:5px 0;line-height:1.45;}
+    .job p {font-size:.88rem;line-height:1.45;}
+    .job details {margin-top:8px;border-top:1px solid var(--line);padding-top:7px;}
+    .job details summary {color:#1e40af;font-size:.83rem;font-weight:700;cursor:pointer;width:fit-content;}
+    .job details summary:focus-visible {outline:3px solid #eab308;outline-offset:3px;}
+    .skill-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+    .skill-group {padding:12px;}
+    .skill-group h3 {font-size:.91rem;margin:0 0 8px;line-height:1.25;}
+    .skills {gap:5px;}
+    .skill {font-size:.74rem;padding:3px 7px;line-height:1.3;}
+    .cert-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+    .cert-card {padding:12px;gap:5px;}
+    .cert-card .issuer {font-size:.71rem;}
+    .cert-card h3 {font-size:.86rem;line-height:1.32;}
+    .cert-code {font-size:.72rem;padding:3px 6px;}
+    .education h3 {font-size:1rem;}
+    .education p {font-size:.88rem;margin:5px 0 0;}
+    .contact-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+    .contact-item {padding:12px;font-size:.83rem;}
+    footer {padding:14px 0;font-size:.78rem;}
+    @media(max-width:1250px) {
+      .container {width:calc(100% - 48px);}
+      .hero {grid-template-columns:126px minmax(0,1fr) minmax(260px,.8fr);gap:18px;}
+      .photo-frame {max-width:126px;}
+      .project-feature {grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:11px;}
+      .project-actions .btn {font-size:.75rem;}
+    }
+    @media(max-width:1050px) {
+      .hero {grid-template-columns:112px minmax(0,1fr);gap:15px;}
+      .photo-frame {max-width:112px;}
+      .hero .quick-facts {grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));}
+      .project-grid {grid-template-columns:1fr;}
+      .project-feature {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;}
+      .profile-columns {grid-template-columns:1fr;}
+      .contact-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+    }
+    @media(max-width:720px) {
+      .container {width:calc(100% - 32px);}
+      header {padding:12px 0 18px;}
+      nav {align-items:flex-start;gap:8px;}
+      .nav-links {gap:4px 11px;}
+      .nav-links a {font-size:.79rem;}
+      .hero {grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;padding-top:14px;}
+      .photo-frame {grid-column:1;grid-row:1;max-width:84px;aspect-ratio:3/4;border-radius:10px;}
+      .hero-copy {grid-column:2;}
+      .hero .quick-facts {grid-template-columns:repeat(2,minmax(0,1fr));}
+      .hero h1 {font-size:clamp(1.55rem,5.9vw,2rem);letter-spacing:-.6px;}
+      .hero h2 {font-size:.91rem;}
+      .hero p {font-size:.84rem;}
+      .hero .eyebrow {font-size:.64rem;letter-spacing:.6px;}
+      .actions {gap:6px;}
+      .actions .btn {font-size:.75rem;padding:8px 9px;}
+      .hero .fact strong {font-size:1.12rem;}
+      .section-heading h2 {font-size:1.23rem;}
+      .card {padding:14px;}
+      .project-feature {grid-template-columns:1fr;gap:12px;}
+      .project-actions .btn {font-size:.82rem;}
+      .skill-grid,.cert-grid {grid-template-columns:1fr;}
+      .contact-grid {grid-template-columns:1fr;}
+      .profile-columns {gap:16px;}
+    }
+    @media(max-width:360px){.container{width:calc(100% - 24px);}.hero{grid-template-columns:67px minmax(0,1fr);gap:9px;}.photo-frame{max-width:67px;}.hero h1{font-size:1.45rem;}.hero h2{font-size:.83rem;}}
+
   </style>
 </head>
 <body>
@@ -108,11 +222,11 @@
       <nav aria-label="Main navigation">
         <a class="brand" href="#home">PRATYUSHA DUTTA</a>
         <div class="nav-links">
-          <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+          <a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
         </div>
       </nav>
       <div class="hero">
-        <div>
+        <div class="hero-copy">
           <div class="eyebrow">Kolkata, India · Open to opportunities</div>
           <h1>Pratyusha Dutta</h1>
           <h2>Power BI Developer | Microsoft Fabric Developer</h2>
@@ -131,17 +245,6 @@
           </div>
           <img id="profile-photo" class="profile-photo" alt="Pratyusha Dutta" hidden>
         </figure>
-      </div>
-    </div>
-  </header>
-  <main class="container">
-    <section id="about">
-      <div class="section-heading"><h2>About Me</h2><p>End-to-end BI and modern analytics solutions.</p></div>
-      <div class="about-grid">
-        <div class="card">
-          <p>I develop end-to-end BI solutions using Power BI, SQL Server, Azure Data Factory and Microsoft Fabric, with expertise in advanced DAX, Power Query, dimensional data modeling, semantic models, ETL/ELT workflows and performance optimization.</p>
-          <p>My experience includes Power BI Service, report deployment, refresh management and production support, as well as Fabric-based data integration and hands-on implementation of modern analytics architectures.</p>
-        </div>
         <div class="quick-facts">
           <div class="fact"><strong>6+ years</strong><span>BI, analytics and enterprise reporting</span></div>
           <div class="fact"><strong>20+</strong><span>Power BI dashboards at Wipro</span></div>
@@ -149,8 +252,85 @@
           <div class="fact"><strong>~60%</strong><span>Reduction in manual reporting effort</span></div>
         </div>
       </div>
+    </div>
+  </header>
+  <main class="container">
+    <section id="projects">
+      <div class="section-heading"><h2>Projects</h2><p>Power BI portfolio case studies and report demonstrations.</p></div>
+      <div class="project-grid">
+        <article class="card project-feature">
+        <a class="project-preview" href="projects/healthcare-360.html" aria-label="View Healthcare 360 case study">
+          <img src="assets/projects/healthcare-360/01_Executive.webp" alt="Healthcare 360 executive overview dashboard preview" width="1471" height="788" loading="lazy">
+        </a>
+        <div>
+          <div class="project-type">Healthcare analytics · Portfolio project</div>
+          <h3>Healthcare 360 — Hospital Performance Analytics</h3>
+          <p>Multi-hospital finance, clinical and operations reporting with regional comparisons and target tracking.</p>
+          <div class="project-stats" aria-label="Project scope">
+            <div><strong>10</strong><span>Report pages</span></div>
+            <div><strong>12</strong><span>Fact &amp; dimension tables</span></div>
+            <div><strong>596</strong><span>DAX measures</span></div>
+          </div>
+          <div class="skills"><span class="skill">Power BI</span><span class="skill">DAX</span><span class="skill">Power Query</span><span class="skill">Star Schema</span><span class="skill">RLS</span></div>
+          <div class="project-actions">
+            <a class="btn btn-blue" href="projects/healthcare-360.html">View case study</a>
+            <a class="btn btn-border" href="https://github.com/pratyushadutta7557-design/Retail-Project-Power-Bi-" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </div>
+      </article>
+        <article class="card project-feature">
+          <a class="project-preview" href="projects/social-media-360.html" aria-label="View Social Media Intelligence 360 case study"><img src="assets/projects/social-media-360/01_Social_Overview.png" alt="Social Media Intelligence 360 overview dashboard" width="1303" height="731" loading="lazy"></a>
+          <div>
+            <div class="project-type">Digital marketing · Portfolio project</div>
+            <h3>Social Media Intelligence 360</h3>
+            <p>Cross-platform organic content, audience growth and paid campaign analytics using two years of synthetic data.</p>
+            <div class="project-stats" aria-label="Project scope"><div><strong>4</strong><span>Report pages</span></div><div><strong>9</strong><span>Fact &amp; dimension tables</span></div><div><strong>59</strong><span>DAX measures</span></div></div>
+            <div class="skills"><span class="skill">Power BI</span><span class="skill">DAX</span><span class="skill">Power Query</span><span class="skill">Star Schema</span><span class="skill">Marketing Analytics</span></div>
+            <div class="project-actions"><a class="btn btn-blue" href="projects/social-media-360.html">View case study</a><a class="btn btn-border" href="https://github.com/pratyushadutta7557-design/Social_Media_Intelligence_360" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
+          </div>
+        </article>
+      </div>
     </section>
-    <section id="skills">
+    <div class="profile-columns">
+      <div class="profile-column">
+        <section id="about">
+      <div class="section-heading"><h2>About Me</h2><p>End-to-end BI and modern analytics solutions.</p></div>
+      <div class="about-grid">
+        <div class="card">
+          <p>I develop end-to-end BI solutions using Power BI, SQL Server, Azure Data Factory and Microsoft Fabric, with expertise in advanced DAX, Power Query, dimensional data modeling, semantic models, ETL/ELT workflows and performance optimization.</p>
+          <p>My experience includes Power BI Service, report deployment, refresh management and production support, as well as Fabric-based data integration and hands-on implementation of modern analytics architectures.</p>
+        </div>
+      </div>
+    </section>
+        <section id="experience">
+      <div class="section-heading"><h2>Professional Experience</h2><p>Enterprise analytics, reporting and customer operations.</p></div>
+      <div class="experience">
+        <article class="card job">
+          <div class="job-top"><div><h3>Consultant – Data Visualization</h3><div class="company">QBA Worldwide</div></div><div class="date">Apr 2024 – Dec 2025</div></div>
+          <ul><li>Developed and deployed enterprise Power BI dashboards across Sales, Retail, HR and Operations, implementing advanced DAX, business KPIs and Row-Level Security (RLS).</li><li>Developed and optimized data models with SQL Server, Power Query and Star Schema design for datasets containing over 5 million records; improved report load times by up to 50%.</li></ul>
+          <details><summary>Additional responsibilities (3)</summary><ul><li>Developed and maintained Azure Data Factory ETL/ELT pipelines and contributed to Microsoft Fabric Pipelines for data ingestion, orchestration and reporting data preparation.</li><li>Worked with OneLake, Lakehouse and Warehouse to transform data, prepare curated analytical tables and integrate with Power BI semantic models.</li><li>Published and maintained reports and semantic models in Power BI Service, supported Git and CI/CD deployments, and investigated refresh failures, connectivity issues and reporting discrepancies.</li></ul></details>
+        </article>
+        <article class="card job">
+          <div class="job-top"><div><h3>Senior Officer – Analyst</h3><div class="company">Wipro Limited</div></div><div class="date">Apr 2019 – Mar 2024</div></div>
+          <ul><li>Developed and maintained 20+ Power BI dashboards using Import Mode and DirectQuery for operational analysis and business performance monitoring.</li><li>Automated recurring reporting with Power BI, SQL Server and Power Query, reducing manual reporting effort by approximately 60%.</li></ul>
+          <details><summary>Additional responsibilities (3)</summary><ul><li>Developed Star and Snowflake Schema models, advanced DAX and time-intelligence calculations; optimized SQL queries and Power Query transformations.</li><li>Published and maintained reports in Power BI Service, configured scheduled refresh and gateway connections, and implemented Incremental Refresh for applicable historical and transactional datasets.</li><li>Monitored semantic model refreshes, investigated data discrepancies, validated KPIs against source systems and implemented report enhancements.</li></ul></details>
+        </article>
+        <article class="card job">
+          <div class="job-top"><div><h3>Customer Service Representative</h3><div class="company">Concentrix</div></div><div class="date">Nov 2017 – Apr 2019</div></div>
+          <ul><li>Supported customer operations, operational reporting and business process improvement.</li><li>Prepared operational reports and worked with internal teams to monitor business performance indicators.</li></ul>
+        </article>
+      </div>
+    </section>
+        <section id="career-break">
+      <div class="section-heading"><h2>Career Break &amp; Professional Development</h2></div>
+      <article class="card job">
+        <div class="job-top"><h3>Planned Career Break</h3><div class="date">Jan 2026 – Present</div></div>
+        <p>Continued professional development through hands-on implementation of Microsoft Fabric analytics workflows, including Medallion Architecture, Fabric Pipelines, Lakehouse, Notebooks (Spark) and Direct Lake semantic models for Power BI reporting.</p>
+      </article>
+    </section>
+      </div>
+      <div class="profile-column">
+        <section id="skills">
       <div class="section-heading"><h2>Technical Skills</h2><p>Reporting, data integration, modeling and production support.</p></div>
       <div class="skill-grid">
         <article class="card skill-group"><h3>Power BI &amp; Business Intelligence</h3><div class="skills">
@@ -179,66 +359,7 @@
         </div></article>
       </div>
     </section>
-    <section id="experience">
-      <div class="section-heading"><h2>Professional Experience</h2><p>Enterprise analytics, reporting and customer operations.</p></div>
-      <div class="experience">
-        <article class="card job">
-          <div class="job-top"><div><h3>Consultant – Data Visualization</h3><div class="company">QBA Worldwide</div></div><div class="date">Apr 2024 – Dec 2025</div></div>
-          <ul>
-            <li>Developed and deployed enterprise Power BI dashboards across Sales, Retail, HR and Operations, implementing advanced DAX, business KPIs and Row-Level Security (RLS).</li>
-            <li>Developed and optimized data models with SQL Server, Power Query and Star Schema design for datasets containing over 5 million records; improved report load times by up to 50%.</li>
-            <li>Developed and maintained Azure Data Factory ETL/ELT pipelines and contributed to Microsoft Fabric Pipelines for data ingestion, orchestration and reporting data preparation.</li>
-            <li>Worked with OneLake, Lakehouse and Warehouse to transform data, prepare curated analytical tables and integrate with Power BI semantic models.</li>
-            <li>Published and maintained reports and semantic models in Power BI Service, supported Git and CI/CD deployments, and investigated refresh failures, connectivity issues and reporting discrepancies.</li>
-          </ul>
-        </article>
-        <article class="card job">
-          <div class="job-top"><div><h3>Senior Officer – Analyst</h3><div class="company">Wipro Limited</div></div><div class="date">Apr 2019 – Mar 2024</div></div>
-          <ul>
-            <li>Developed and maintained 20+ Power BI dashboards using Import Mode and DirectQuery for operational analysis and business performance monitoring.</li>
-            <li>Automated recurring reporting with Power BI, SQL Server and Power Query, reducing manual reporting effort by approximately 60%.</li>
-            <li>Developed Star and Snowflake Schema models, advanced DAX and time-intelligence calculations; optimized SQL queries and Power Query transformations.</li>
-            <li>Published and maintained reports in Power BI Service, configured scheduled refresh and gateway connections, and implemented Incremental Refresh for applicable historical and transactional datasets.</li>
-            <li>Monitored semantic model refreshes, investigated data discrepancies, validated KPIs against source systems and implemented report enhancements.</li>
-          </ul>
-        </article>
-        <article class="card job">
-          <div class="job-top"><div><h3>Customer Service Representative</h3><div class="company">Concentrix</div></div><div class="date">Nov 2017 – Apr 2019</div></div>
-          <ul><li>Supported customer operations, operational reporting and business process improvement.</li><li>Prepared operational reports and worked with internal teams to monitor business performance indicators.</li></ul>
-        </article>
-      </div>
-    </section>
-    <section id="career-break">
-      <div class="section-heading"><h2>Career Break &amp; Professional Development</h2></div>
-      <article class="card job">
-        <div class="job-top"><h3>Planned Career Break</h3><div class="date">Jan 2026 – Present</div></div>
-        <p>Continued professional development through hands-on implementation of Microsoft Fabric analytics workflows, including Medallion Architecture, Fabric Pipelines, Lakehouse, Notebooks (Spark) and Direct Lake semantic models for Power BI reporting.</p>
-      </article>
-    </section>
-    <section id="projects">
-      <div class="section-heading"><h2>Projects</h2><p>Explore my Power BI portfolio case studies and report development work.</p></div>
-      <article class="card project-feature">
-        <a class="project-preview" href="projects/healthcare-360.html" aria-label="View Healthcare 360 case study">
-          <img src="assets/projects/healthcare-360/01_Executive.webp" alt="Healthcare 360 executive overview dashboard preview" width="1471" height="788" loading="lazy">
-        </a>
-        <div>
-          <div class="project-type">Healthcare analytics · Portfolio project</div>
-          <h3>Healthcare 360 — Hospital Performance Analytics</h3>
-          <p>Multi-hospital Power BI report unifying financial, clinical and operational KPIs into a single analytical experience, with regional comparisons and performance against targets.</p>
-          <div class="project-stats" aria-label="Project scope">
-            <div><strong>10</strong><span>Report pages</span></div>
-            <div><strong>12</strong><span>Fact &amp; dimension tables</span></div>
-            <div><strong>596</strong><span>DAX measures</span></div>
-          </div>
-          <div class="skills"><span class="skill">Power BI</span><span class="skill">DAX</span><span class="skill">Power Query</span><span class="skill">Star Schema</span><span class="skill">RLS</span></div>
-          <div class="project-actions">
-            <a class="btn btn-blue" href="projects/healthcare-360.html">View case study &amp; screenshots</a>
-            <a class="btn btn-border" href="https://github.com/pratyushadutta7557-design/Retail-Project-Power-Bi-" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
-          </div>
-        </div>
-      </article>
-    </section>
-    <section id="certifications">
+        <section id="certifications">
       <div class="section-heading"><h2>Certifications</h2><p>Microsoft professional certifications.</p></div>
       <div class="cert-grid">
         <article class="card cert-card"><span class="issuer">Microsoft Certified</span><h3>Power BI Data Analyst Associate</h3><span class="cert-code">PL-300</span></article>
@@ -246,11 +367,11 @@
         <article class="card cert-card"><span class="issuer">Microsoft Certified</span><h3>Fabric Data Engineer Associate</h3><span class="cert-code">DP-700</span></article>
       </div>
     </section>
-    <section id="education">
+        <section id="education">
       <div class="section-heading"><h2>Education</h2></div>
       <div class="card education"><h3>Bachelor of Arts – English Literature</h3><p>West Bengal State University</p></div>
     </section>
-    <section id="contact">
+        <section id="contact">
       <div class="section-heading"><h2>Let's Connect</h2><p>For Power BI, Microsoft Fabric and analytics opportunities.</p></div>
       <div class="contact-grid">
         <div class="contact-item"><span>Email</span><a href="mailto:pratyushadutta7557@gmail.com">pratyushadutta7557@gmail.com</a></div>
@@ -258,6 +379,8 @@
         <div class="contact-item"><span>LinkedIn</span><a href="https://www.linkedin.com/in/pratyusha-dutta-193148237" target="_blank" rel="noopener">View LinkedIn Profile</a></div>
       </div>
     </section>
+      </div>
+    </div>
   </main>
   <footer><div class="container">© <span id="year">2026</span> Pratyusha Dutta · Power BI &amp; Microsoft Fabric Developer</div></footer>
   <script>
